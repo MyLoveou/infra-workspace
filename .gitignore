@@ -1,0 +1,13 @@
+# 成员仓（各自独立仓库）
+/infra-core/
+/infra-platforms/
+/infra-service/
+/infra-media/
+/infra-audio/
+/infra-toolbox/
+/infra-web/
+/infra-video/
+/infra-bundle/
+
+# GitMove 本地索引
+/.gitmove/
