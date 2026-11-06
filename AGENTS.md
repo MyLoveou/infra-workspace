@@ -1,6 +1,6 @@
 # infra 工作区
 
-本目录**不是 git 仓库**，而是 infra 拆分后的多仓工作区。每个子目录是独立仓库，独立版本、独立发布。
+本目录是 **workspace 仓库**：只跟踪工作区清单（`workspace.toml`、`workspace.lock.toml`、`AGENTS.md`），9 个成员仓通过 `.gitignore` 排除，各自独立版本与发布。
 
 ## 仓库
 
@@ -59,7 +59,7 @@ restic 密码在 `D:\Project\_archive\restic.pass`，不在任何仓库内。
 ## 约定
 
 - 改代码前先确认改哪个仓；不再有"改一处跑全量"的 monorepo。
-- 本工作区根目录不提交任何文件；旧仓历史保留在 `D:\Project\_archive\infra.git`（bare mirror）。
+- 根仓只提交清单，成员仓各自提交；旧仓历史保留在 `D:\Project\_archive\infra.git`（bare mirror）。
 - 代码不加 `#` 注释，用 docstring 表达意图。
 - 各仓独立版本；跨仓升级先改依赖区间，再发依赖方。
 ### 修订与回滚
