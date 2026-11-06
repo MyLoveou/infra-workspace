@@ -39,7 +39,7 @@ ruff check . && pytest -q && python -m build
 
 ## 工作区管理（GitMove）
 
-本工作区由 GitMove 管理，清单是根目录 `workspace.toml`（版本化副本在 `infra-bundle/workspace/`）。
+本工作区由 GitMove 管理，清单是根目录 `workspace.toml`（由本仓跟踪）。
 
 ```powershell
 $gm = "D:\Project\GitMove\gitmove-v2\target\release\gitmove-core.exe"
