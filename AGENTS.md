@@ -62,3 +62,8 @@ restic 密码在 `D:\Project\_archive\restic.pass`，不在任何仓库内。
 - 本工作区根目录不提交任何文件；旧仓历史保留在 `D:\Project\_archive\infra.git`（bare mirror）。
 - 代码不加 `#` 注释，用 docstring 表达意图。
 - 各仓独立版本；跨仓升级先改依赖区间，再发依赖方。
+### 修订与回滚
+
+- `commit` 只在有改动时创建修订；修订会把 9 个成员的 HEAD 一并记入 `workspace.lock.toml`。
+- `checkout <id>` 会让成员进入 detached HEAD；回滚后在各仓执行 `git switch main` 回到主线。
+- 修订默认不提交成员仓的脏改动；要让成员一起提交需显式传 `--members`。
