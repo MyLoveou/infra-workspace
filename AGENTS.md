@@ -56,8 +56,16 @@ $gm = "D:\Project\GitMove\gitmove-v2\target\release\gitmove-core.exe"
 
 restic 密码在 `D:\Project\_archive\restic.pass`，不在任何仓库内。
 
-## 约定
+## 规范库（agent-runtime-spec）
 
+- 唯一真源：`D:\Project\agent-runtime-spec`（`MyLoveou/agent-runtime-spec`）。
+- 本工作区的 `.dsh/` / `.cursor/` / `.codex/` 由该库的装配单 `projects/infra/assembly.json` 导出，**不入库**（生成物）。
+- 更新方式：先 `git -C D:\Project\agent-runtime-spec pull`，再在规范库根目录执行
+  `& .\.dsh\skills\project-assembly\scripts\assemble.ps1 -Project infra -Target D:\Project\infra`；
+  内容有冲突时加 `-Force`。
+- 不要直接改 `.dsh` / `.cursor` 里的文件——先改规范库，再重新导出。
+
+## 约定
 - 改代码前先确认改哪个仓；不再有"改一处跑全量"的 monorepo。
 - 根仓只提交清单，成员仓各自提交；旧仓历史保留在 `D:\Project\_archive\infra.git`（bare mirror）。
 - 代码不加 `#` 注释，用 docstring 表达意图。
