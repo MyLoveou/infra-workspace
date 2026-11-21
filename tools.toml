@@ -7,6 +7,7 @@
 #
 # 安装物落在 <tools_root>/<id>/<version>/，不入库；本清单只记录从哪来、什么版本、谁来消费。
 # 新增条目必须给出 sha256；没有校验和的条目 doctor 会报 warning，install 会拒绝执行。
+# 删除条目不会清理已下载的安装物，需要手动删 <tools_root>/<id>/（含 logs 与 .run.json）。
 
 schema_version = 1
 tools_root = ".tools"
