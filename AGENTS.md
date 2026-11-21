@@ -45,8 +45,8 @@ ruff check . && pytest -q && python -m build
 
 ```powershell
 infra-tools list                  # 清单里有什么、装没装
-infra-tools info neiroha          # 版本 / 许可 / 端口 / 谁在消费
-infra-tools which neiroha         # 可执行文件路径（给其他包和 agent 用）
+infra-tools info <id>             # 版本 / 许可 / 端口 / 谁在消费
+infra-tools which <id>            # 可执行文件路径（给其他包和 agent 用）
 infra-tools doctor                # 校验清单与本机安装状态
 ```
 
