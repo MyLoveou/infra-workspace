@@ -1,0 +1,32 @@
+# 外部工具清单（唯一真源）。
+#
+# 只收「与 infra 有数据交换契约」的工具：有机器接口、有产物契约、可探活。
+# 不收 ffmpeg 这类纯依赖（归系统依赖，由各包 doctor 检查）。
+# 不收别的工具内部已经管理的后端（例如 Neiroha 自己的 CosyVoice / GPT-SoVITS 启动器），
+# 一个进程只能有一个管理者。
+#
+# 安装物落在 <tools_root>/<id>/<version>/，不入库；本清单只记录从哪来、什么版本、谁来消费。
+# 新增条目必须给出 sha256；没有校验和的条目 doctor 会报 warning，install 会拒绝执行。
+
+schema_version = 1
+tools_root = ".tools"
+
+[[tool]]
+id = "comfyui"
+title = "ComfyUI 图像流水线"
+kind = "web-ui"
+status = "planned"
+version = ""
+license = "GPL-3.0"
+redistribute = false
+homepage = "https://github.com/comfyanonymous/ComfyUI"
+provides = ["image.generate", "image.edit"]
+consumed_by = ["infra-comfy"]
+notes = "集成方案暂停中，见 infra-bundle/docs/ComfyUI集成方案.md。GPL-3.0：只允许本机自行安装，严禁随 infra 打包分发。"
+
+[tool.service]
+port = 8188
+health = "http://127.0.0.1:8188/system_stats"
+api_base = "http://127.0.0.1:8188"
+requires_api_key = false
+ui_url = "http://127.0.0.1:8188/"

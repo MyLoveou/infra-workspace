@@ -9,6 +9,9 @@
 /infra-video/
 /infra-bundle/
 
+# 外部工具安装目录（清单是 tools.toml，安装物不入库）
+/.tools/
+
 # GitMove 本地索引
 /.gitmove/
 

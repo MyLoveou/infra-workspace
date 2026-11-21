@@ -1,6 +1,6 @@
 # infra 工作区
 
-本目录是 **workspace 仓库**：只跟踪工作区清单（`workspace.toml`、`workspace.lock.toml`、`AGENTS.md`），9 个成员仓通过 `.gitignore` 排除，各自独立版本与发布。
+本目录是 **workspace 仓库**：只跟踪工作区清单（`workspace.toml`、`workspace.lock.toml`、`tools.toml`、`AGENTS.md`），9 个成员仓通过 `.gitignore` 排除，各自独立版本与发布。
 
 ## 仓库
 
@@ -11,7 +11,7 @@
 | `infra-service/` | 资源池 + FastAPI + 后台补量 | core / platforms |
 | `infra-media/` | `packages/` 下 media + metadata + watermark | core |
 | `infra-audio/` | 音频 / 视频文案 | — |
-| `infra-toolbox/` | `packages/` 下 system + catalog + release + novels | core |
+| `infra-toolbox/` | `packages/` 下 system + catalog + release + novels + tools | core |
 | `infra-web/` | `@infra/vue` | — |
 | `infra-video/` | `@infra/video` | — |
 | `infra-bundle/` | 元包 + 安装脚本 + 版本矩阵 + 文档 | 全部 |
@@ -36,6 +36,25 @@ ruff check . && pytest -q && python -m build
 - 各仓打 `vX.Y.Z` tag → GitHub Actions 自动构建并发布 Release。
 - `infra-bundle` 打 tag 时会汇总各仓 wheels，生成 `SHA256SUMS` 并发布；消费者只认它。
 - 包间依赖使用兼容区间 `~=X.Y.Z`，精确组合由 `infra-bundle/versions.toml` 负责。
+
+## 外部工具（tools.toml）
+
+根目录 `tools.toml` 是外部工具清单：别人写的完整应用（自带工作台），**不进发布矩阵**。
+只收「与 infra 有数据交换契约」的工具；`ffmpeg` 这类纯依赖，以及工具内部已经管理的后端
+（例如 Neiroha 自己的 CosyVoice / GPT-SoVITS 启动器）都不收——一个进程只能有一个管理者。
+
+```powershell
+infra-tools list                  # 清单里有什么、装没装
+infra-tools info neiroha          # 版本 / 许可 / 端口 / 谁在消费
+infra-tools which neiroha         # 可执行文件路径（给其他包和 agent 用）
+infra-tools doctor                # 校验清单与本机安装状态
+```
+
+- 安装物在 `.tools/<id>/<version>/`，不入库；清单固定 `version` + `sha256`，升级必须走一次提交。
+- 新增条目按 `infra-toolbox/packages/infra-tools/README.md` 的契约写。
+- 两种形态：`desktop-gui`（有 `exe`，启动器拉起进程）与 `web-ui`（无 `exe`，启动器把解压目录当静态站点托管，必须写 `port` + `ui_url`）。
+  同一个产品可以分两条登记，但只登记我们真正要管理的那一份；不完整的副本不进清单。
+- `install / run / stop / serve` 已实现，GUI 是 `infra-toolbox/packages/infra-tools-ui` 的 Tauri 应用。
 
 ## 工作区管理（GitMove）
 
