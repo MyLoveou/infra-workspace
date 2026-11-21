@@ -55,6 +55,8 @@ infra-tools doctor                # 校验清单与本机安装状态
 - 两种形态：`desktop-gui`（有 `exe`，启动器拉起进程）与 `web-ui`（无 `exe`，启动器把解压目录当静态站点托管，必须写 `port` + `ui_url`）。
   同一个产品可以分两条登记，但只登记我们真正要管理的那一份；不完整的副本不进清单。
 - `install / run / stop / serve` 已实现，GUI 是 `infra-toolbox/packages/infra-tools-ui` 的 Tauri 应用。
+- 命令有两个来源：脚本侧 `pip install myloveou-infra[tools]` 提供 `infra-tools`；桌面侧是
+  `infra-tools-ui` 打出的 `infra-launcher.exe`（自带 API，无需 Python）。
 
 ## 工作区管理（GitMove）
 
