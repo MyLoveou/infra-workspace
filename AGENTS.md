@@ -93,6 +93,9 @@ restic 密码在 `D:\Project\_archive\restic.pass`，不在任何仓库内。
 - 各仓独立版本；跨仓升级先改依赖区间，再发依赖方。
 ### 修订与回滚
 
-- `commit` 只在有改动时创建修订；修订会把 9 个成员的 HEAD 一并记入 `workspace.lock.toml`。
+- `commit` 只在**根仓有未提交改动**时创建修订；否则报 `NOTHING_TO_COMMIT`。
+  修订把 9 个成员的 HEAD 记入本地索引 `.gitmove/index.sqlite`（`.gitmove/` 不入库，所以修订不进 git 历史）。
+- 成员有脏改动时 `commit` 会拒绝并列出成员名：要么先提交该成员，要么 `member commit <name>`，要么再执行一次同样的
+  `commit` 明确只提交主仓。
 - `checkout <id>` 会让成员进入 detached HEAD；回滚后在各仓执行 `git switch main` 回到主线。
 - 修订默认不提交成员仓的脏改动；要让成员一起提交需显式传 `--members`。
