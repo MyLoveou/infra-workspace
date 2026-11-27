@@ -11,7 +11,7 @@
 | `infra-service/` | 资源池 + FastAPI + 后台补量 | core / platforms |
 | `infra-media/` | `packages/` 下 media + metadata + watermark | core |
 | `infra-audio/` | 音频 / 视频文案 | — |
-| `infra-toolbox/` | `packages/` 下 system + catalog + release + novels + tools | core |
+| `infra-toolbox/` | `packages/` 下 system + catalog + release + novels + tools + schedule | core |
 | `infra-web/` | `@infra/vue` | — |
 | `infra-video/` | `@infra/video` | — |
 | `infra-bundle/` | 元包 + 安装脚本 + 版本矩阵 + 文档 | 全部 |
