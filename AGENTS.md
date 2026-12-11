@@ -35,6 +35,17 @@ ruff check . && pytest -q && python -m build
 
 - 各仓打 `vX.Y.Z` tag → GitHub Actions 自动构建并发布 Release。
 - `infra-bundle` 打 tag 时会汇总各仓 wheels，生成 `SHA256SUMS` 并发布；消费者只认它。
+- 一键发版：先改 `infra-bundle/versions.toml` 的 `version`（或 `python infra-bundle/scripts/release_bump.py --version X.Y.Z`），
+  写 `infra-bundle/docs/releases/vX.Y.Z.md` 并提交，然后
+
+  ```powershell
+  cd infra-bundle
+  python scripts/publish_release.py --dry-run   # 只检查
+  python scripts/publish_release.py --yes       # 门禁 → 推送 → 打 tag → 等 Release 出齐
+  ```
+
+  脚本按 core → platforms → audio → media → toolbox → service → bundle 顺序发，最后一步才打 bundle tag，
+  避免「bundle 要 wheel、wheel 要 bundle」的死锁。CI 会用 main 源码覆盖兄弟包，所以跨仓改动不必等对方发版。
 - 包间依赖使用兼容区间 `~=X.Y.Z`，精确组合由 `infra-bundle/versions.toml` 负责。
 
 ## 外部工具（tools.toml）

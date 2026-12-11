@@ -23,3 +23,5 @@ temp/
 /.cursor/
 /.codex/
 /.opencode/
+# MSYS 控制台设备节点（误建的 CON），不入库
+/CON
