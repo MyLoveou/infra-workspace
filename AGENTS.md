@@ -11,10 +11,12 @@
 | `infra-service/` | 资源池 + FastAPI + 后台补量 | core / platforms |
 | `infra-media/` | `packages/` 下 media + metadata + watermark | core |
 | `infra-audio/` | 音频 / 视频文案 | — |
-| `infra-toolbox/` | `packages/` 下 system + catalog + release + novels + tools + schedule | core |
+| `infra-toolbox/` | `packages/` 下 system + catalog + release + novels + tools + schedule + netguard | core（netguard 零依赖） |
 | `infra-web/` | `@infra/vue` | — |
 | `infra-video/` | `@infra/video` | — |
 | `infra-bundle/` | 元包 + 安装脚本 + 版本矩阵 + 文档 | 全部 |
+
+`infra-toolbox/packages/infra-netguard` 是通用 IP 封禁基础能力：库 + CLI + 预设 + 一键脚本；Anthropic 只是内置预设。详见包内 README，尚未进发布矩阵。
 
 跨项目临时沉淀在 `D:\Project\temp`（独立仓库），不要放进本工作区。
 
