@@ -12,7 +12,7 @@
 | `infra-media/` | `packages/` 下 media + metadata + watermark | core |
 | `infra-audio/` | 音频 / 视频文案 | — |
 | `infra-toolbox/` | `packages/` 下 system + catalog + release + novels + tools + schedule + netguard | core（netguard 零依赖） |
-| `infra-web/` | `@infra/vue` | — |
+| `infra-web/` | `@infra/vue`、`@infra/design-review`（审查台基础设施，不含设计内容） | — |
 | `infra-video/` | `@infra/video` | — |
 | `infra-bundle/` | 元包 + 安装脚本 + 版本矩阵 + 文档 | 全部 |
 
